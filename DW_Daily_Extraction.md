@@ -7,6 +7,7 @@ JOBS
 Script Tasks:
 
 **Initialize - Confirm File locations -> ScriptMain.cs:
+~~~
       #region Help:  Introduction to the script task
 /* The Script Task allows you to perform virtually any operation that can be accomplished in
  * a .Net application within the context of an Integration Services control flow. 
@@ -564,9 +565,11 @@ namespace ST_5514d1d31e7a4155a4df3ffc3296573b
 
 	}
 }
+~~~
 
 
 **Raise Error -> ScriptMain.cs:
+~~~
 #region Help:  Introduction to the script task
 /* The Script Task allows you to perform virtually any operation that can be accomplished in
  * a .Net application within the context of an Integration Services control flow. 
@@ -679,9 +682,11 @@ namespace ST_85a62a3c1a994e76adfce1e09dd23edd
 
 	}
 }
+~~~
 
 
 **Archive Processed Files -> ScriptMain.cs:
+~~~
     #region Help:  Introduction to the script task
 /* The Script Task allows you to perform virtually any operation that can be accomplished in
  * a .Net application within the context of an Integration Services control flow. 
@@ -849,5 +854,6 @@ namespace ST_5514d1d31e7a4155a4df3ffc3296573b
 
 	}
 }
+~~~
 
 Other Tasks:
