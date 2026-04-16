@@ -65,8 +65,8 @@ All involved timings are of Central Time (US & Canada)
 | GetTextData_PRHST | SSIS Package | Next step | Quit and report Failure |
 | GetTextData_CHKPFC | SSIS Package | Next step | Quit and report Failure |
 | Check whitelisting DUPS (LU_WHITELISTED) | T-SQL Script | Next step | Quit and report Failure |
-| [usp_RptART_MTDDailyProduction](wiki/usp_RptART_MTDDailyProduction) | T-SQL Script | Next step | Quit and report Failure |
-| [WellsFargo_ins_WellsFargoMTDDashboard](wiki/WellsFargo_ins_WellsFargoMTDDashboard) | T-SQL Script | Next step | Quit and report Failure |
+| [usp_RptART_MTDDailyProduction](usp_RptART_MTDDailyProduction) | T-SQL Script | Next step | Quit and report Failure |
+| [WellsFargo_ins_WellsFargoMTDDashboard](WellsFargo_ins_WellsFargoMTDDashboard) | T-SQL Script | Next step | Quit and report Failure |
 | usp_RptAcctOpportunity | T-SQL Script | Next step | Quit and report Failure |
 | RPT_Todds_RPT_PlacementHistory | T-SQL Script | Next step | Quit and report Failure |
 | usp_Client_KPI_Scorecard | T-SQL Script | Next step | Quit and report Failure |
