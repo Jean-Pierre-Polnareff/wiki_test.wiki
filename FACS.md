@@ -56,7 +56,7 @@ All involved timings are of Central Time (US & Canada)
 | Start DW_Import_Status | T-SQL Script | Next step | Quit and report Failure |
 | DW_Daily_Extraction | SSIS Package | Next step | Quit and report Failure |
 | DW_Daily_Stage_Customer | SSIS Package | Next step | Quit and report Failure |
-| [TblClientStreams] New ClientID Alert(wiki/pTblClientStreams_NewClient_Email) | T-SQL Script | Next step | Next step |
+| [[TblClientStreams] New ClientID Alert](wiki/pTblClientStreams_NewClient_Email) | T-SQL Script | Next step | Next step |
 | DW_Daily_Stage_Validation | SSIS Package | Next step | Quit and report Failure |
 | DW_Daily_Load_Pymt_Facts | SSIS Package | Next step | Quit and report Failure |
 | DW_Daily_Load_Dim_Fact | SSIS Package | Next step | Quit and report Failure |
