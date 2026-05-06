@@ -10,9 +10,7 @@
 | 4 | Environments Involved |
 | 5 | Jobs Involved |
 | 6 | Steps involved |
-| 7 | SSIS Packages |
-| 8 | T-SQL Scripts |
-| 9 | FACS Schema ER SVG |
+| 7 | FACS Schema ER SVG |
 
 ---
 
