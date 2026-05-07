@@ -34,3 +34,19 @@ If any error occurs during execution, it captures the error, updates ETLauditHis
 | DW_STAGING.dbo.vwRadiusClient |
 | DW_Staging.dbo.dfRadiusClient |
 | DW_Staging.dbo.stgRadiusClient |
+
+## Structural diagram
+
+```mermaid
+flowchart LR
+    CSV["Flat File CSV"]
+    BULK["Raw Staging\nARTIVA or AMEX"]
+    VIEW["vwRadiusClient\nview"]
+    DF["dfRadiusClient"]
+    STG["stgRadiusClient"]
+    ETL["ETLauditHistory"]
+
+    CSV --> BULK --> VIEW --> DF --> STG
+    DF -->|NumRaw| ETL
+    STG -->|NumStg| ETL
+```
