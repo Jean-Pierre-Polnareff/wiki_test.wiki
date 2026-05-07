@@ -35,7 +35,7 @@ If any error occurs during execution, it captures the error, updates ETLauditHis
 | DW_Staging.dbo.dfRadiusClient |
 | DW_Staging.dbo.stgRadiusClient |
 
-## Structural diagram
+## Structural data flow EX 1
 
 ```mermaid
 flowchart LR
@@ -49,4 +49,41 @@ flowchart LR
     CSV --> BULK --> VIEW --> DF --> STG
     DF -->|NumRaw| ETL
     STG -->|NumStg| ETL
+```
+
+## Structural data flow EX 2
+
+```mermaid
+flowchart TD
+    CSV["📄 Flat file CSV\nSSISFlatFileStage\Client\Queue"]
+
+    subgraph DW_STAGING["DW_STAGING.dbo"]
+        direction TB
+
+        subgraph RAW["Raw drop tables (truncated each run)"]
+            ARTIVA["dfRadiusClientARTIVA\nSourceSystem ≠ 3"]
+            AMEX["dfRadiusClientAMEX\nSourceSystem = 3"]
+        end
+
+        VIEW["vwRadiusClient\nUnifying view"]
+        DF["dfRadiusClient\nIntermediate table"]
+        TEMP["#stgClient\nTemp — deduped by ClientId + SourceSystem"]
+        STG["stgRadiusClient\nFinal staging output"]
+    end
+
+    subgraph AUDIT["DW_MSTR_DM.dbo"]
+        ETL["ETLauditHistory\nNumRaw · NumStg · ErrMsg"]
+        ETLKEY["#tETLkey\nTemp — OUTPUT keys from INSERT"]
+    end
+
+    CSV -->|"BULK INSERT\n(SourceSystem ≠ 3)"| ARTIVA
+    CSV -->|"BULK INSERT\n(SourceSystem = 3)"| AMEX
+    ARTIVA --> VIEW
+    AMEX --> VIEW
+    VIEW -->|"INSERT + tag filename"| DF
+    DF -->|"NumRaw count"| ETL
+    DF --> TEMP
+    TEMP -->|"RowNumber = 1 only"| STG
+    STG -->|"OUTPUT keys"| ETLKEY
+    ETLKEY -->|"NumStg count"| ETL
 ```
